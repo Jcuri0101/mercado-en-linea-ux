@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clientes - Mercado en Línea | Reembolso</title>
+  <link rel="stylesheet" href="estilos2.css" />
+</head>
+<body class="layout-diseno-1">
+  <!-- Barra superior de selección de diseño (Gris 30%) -->
+  <div class="design-switcher-bar" role="region" aria-label="Selector de diseño">
+    <div class="container switcher-inner">
+      <span class="switcher-label">Vista de diseño (60% Blanco · 30% Gris · 10% Negro):</span>
+      <div class="switcher-buttons">
+        <button type="button" class="design-btn active" data-design="1">Diseño 1: Clásico</button>
+        <button type="button" class="design-btn" data-design="2">Diseño 2: Tarjetas Modulares</button>
+        <button type="button" class="design-btn" data-design="3">Diseño 3: Panel Dividido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Encabezado principal: Clientes, Mercado en Línea, Preguntas Frecuentes y Menú de Usuario -->
+  <header class="main-header">
+    <div class="container header-content">
+      <div class="brand-group">
+        <span class="role-badge">Clientes</span>
+        <h1 class="site-title">Mercado en Línea</h1>
+      </div>
+
+      <!-- Controles de la derecha superior: Icono de Preguntas Frecuentes + Menú de Usuario -->
+      <div class="header-right-controls">
+        <!-- Botón Icono de Preguntas Frecuentes -->
+        <div class="faq-menu-wrapper">
+          <button
+            type="button"
+            id="faqBtn"
+            class="faq-icon-btn"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="faqPopover"
+            title="Preguntas frecuentes"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span class="faq-btn-label">Preguntas Frecuentes</span>
+          </button>
+
+          <!-- Recuadro desplegable de Preguntas Frecuentes -->
+          <div id="faqPopover" class="faq-popover" role="dialog" aria-labelledby="faqHeading" hidden>
+            <div class="faq-popover-header">
+              <h3 id="faqHeading">Preguntas Frecuentes</h3>
+              <button type="button" id="closeFaqBtn" class="close-popover-btn" aria-label="Cerrar preguntas frecuentes">✕</button>
+            </div>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>¿Cuánto tiempo tarda en acreditarse mi reembolso?</summary>
+                <p>Una vez aprobadas tus imágenes (en máximo 48 horas hábiles), el dinero se refleja en 3 a 5 días hábiles en tu medio de pago original o al instante como saldo en Mercado en Línea.</p>
+              </details>
+              <details class="faq-item">
+                <summary>¿Qué pasa si ya tiré la caja original del producto?</summary>
+                <p>Para productos dañados de fábrica aceptamos un embalaje seguro alternativo, pero debes adjuntar foto clara de la etiqueta del producto y del defecto.</p>
+              </details>
+              <details class="faq-item">
+                <summary>¿Cuántas fotos debo subir obligatoriamente?</summary>
+                <p>Debes cargar las 3 fotografías requeridas en el Paso 1: vista general del artículo, detalle del inconveniente y etiqueta/empaque.</p>
+              </details>
+              <details class="faq-item">
+                <summary>¿Tiene algún costo devolver el artículo?</summary>
+                <p>No, la guía de devolución es totalmente gratuita si el producto llegó dañado, incompleto o distinto al solicitado.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menú de Usuario -->
+        <div class="user-menu-wrapper">
+          <button
+            type="button"
+            id="userMenuBtn"
+            class="user-icon-btn"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="userDropdown"
+          >
+            <span class="user-avatar" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span class="user-name-label">Mi Cuenta</span>
+            <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <ul id="userDropdown" class="user-dropdown" role="menu" hidden>
+            <li role="none"><button type="button" class="dropdown-item" role="menuitem" data-option="Mi Perfil">Mi Perfil</button></li>
+            <li role="none"><button type="button" class="dropdown-item" role="menuitem" data-option="Mis Compras">Mis Compras</button></li>
+            <li role="none"><button type="button" class="dropdown-item" role="menuitem" data-option="Historial de Reembolsos">Historial de Reembolsos</button></li>
+            <li role="none"><button type="button" class="dropdown-item" role="menuitem" data-option="Configuración">Configuración</button></li>
+            <li class="dropdown-divider" role="separator"></li>
+            <li role="none"><button type="button" class="dropdown-item item-logout" role="menuitem" data-option="Cerrar Sesión">Cerrar Sesión</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal: Sección Reembolso (60% Blanco) -->
+  <main class="container main-workspace">
+    <!-- Cabecera de sección y Stepper (Pasos 1, 2 y 3) -->
+    <section class="refund-top-section">
+      <div class="refund-title-block">
+        <p class="section-eyebrow">Gestión de Postventa</p>
+        <h2 class="section-title">Reembolso</h2>
+        <p class="section-subtitle">Completa la solicitud siguiendo los pasos indicados para procesar tu devolución.</p>
+      </div>
+
+      <!-- Indicador de Pasos: 1, 2 y 3 (Iniciando en Paso 1) -->
+      <nav class="stepper" aria-label="Pasos del reembolso">
+        <ol class="stepper-list">
+          <li class="step-item active" data-step="1" aria-current="step">
+            <span class="step-circle">1</span>
+            <div class="step-text">
+              <span class="step-number-label">Paso 1</span>
+              <span class="step-name">Evidencia y Requisitos</span>
+            </div>
+          </li>
+          <li class="step-connector" aria-hidden="true"></li>
+          <li class="step-item" data-step="2">
+            <span class="step-circle">2</span>
+            <div class="step-text">
+              <span class="step-number-label">Paso 2</span>
+              <span class="step-name">Motivo y Método</span>
+            </div>
+          </li>
+          <li class="step-connector" aria-hidden="true"></li>
+          <li class="step-item" data-step="3">
+            <span class="step-circle">3</span>
+            <div class="step-text">
+              <span class="step-number-label">Paso 3</span>
+              <span class="step-name">Confirmación</span>
+            </div>
+          </li>
+        </ol>
+      </nav>
+    </section>
+
+    <!-- OPCIÓN DE CONSIDERACIONES EN PALETA 60-30-10 (Debajo del título Reembolso y encima de las imágenes) -->
+    <section class="considerations-top-bar" aria-label="Consideraciones para el reembolso">
+      <div class="considerations-trigger-row">
+        <button
+          type="button"
+          id="toggleConsiderationsBtn"
+          class="btn-considerations-accent"
+          aria-expanded="false"
+          aria-controls="considerationsRulesBox"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>Consideraciones</span>
+          <svg id="considerationsChevron" class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <span class="considerations-hint">Haz clic para revisar las reglas obligatorias que debes cumplir para conseguir el reembolso.</span>
+      </div>
+
+      <!-- Panel desplegable con las reglas para conseguir el reembolso (Gris 30% + Blanco 60% + Negro 10%) -->
+      <div id="considerationsRulesBox" class="considerations-rules-box" hidden>
+        <div class="rules-box-header">
+          <h4>Reglas obligatorias para aprobar tu reembolso</h4>
+          <button type="button" id="closeRulesBtn" class="close-rules-btn" aria-label="Ocultar reglas">Ocultar ✕</button>
+        </div>
+        <ul class="rules-grid-list">
+          <li>
+            <strong>1. Plazo máximo de 30 días:</strong> Debes iniciar la solicitud dentro de los primeros 30 días naturales desde que recibiste el paquete.
+          </li>
+          <li>
+            <strong>2. Producto sin daños por mal uso:</strong> El artículo debe conservar todos sus accesorios, cables, manuales y etiquetas originales intactas.
+          </li>
+          <li>
+            <strong>3. Evidencia fotográfica nítida:</strong> Las 3 imágenes deben tomarse con buena iluminación, sin recortes, filtros ni desenfoques.
+          </li>
+          <li>
+            <strong>4. Validación y envío:</strong> Tras enviar la solicitud, revisaremos tus fotos en un máximo de 48 horas hábiles para liberar tu etiqueta de devolución.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Cuerpo estructurado para los 3 diseños -->
+    <div class="refund-grid-layout">
+      <!-- Panel lateral de apoyo (Gris 30%) -->
+      <aside class="support-summary-panel" aria-labelledby="supportHeading">
+        <div class="panel-header">
+          <span class="panel-tag">Resumen del trámite</span>
+          <h3 id="supportHeading" class="panel-title">Estado de solicitud</h3>
+        </div>
+        <ul class="status-checklist">
+          <li id="checkStep1" class="check-item active-check">
+            <span class="check-dot"></span>
+            <span>Paso 1: Cargar 3 imágenes requeridas</span>
+          </li>
+          <li id="checkStep2" class="check-item">
+            <span class="check-dot"></span>
+            <span>Paso 2: Indicar motivo y método</span>
+          </li>
+          <li id="checkStep3" class="check-item">
+            <span class="check-dot"></span>
+            <span>Paso 3: Revisar y confirmar envío</span>
+          </li>
+        </ul>
+
+        <div class="color-legend-box">
+          <span class="legend-title">Regla visual estricta 60 · 30 · 10</span>
+          <div class="legend-bar">
+            <span class="bar-white" title="60% Blanco">60%</span>
+            <span class="bar-gray" title="30% Gris">30%</span>
+            <span class="bar-black" title="10% Negro">10%</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Columna / Bloque Principal Dinámico por Paso (Blanco 60%) -->
+      <section class="step-workspace-panel" aria-live="polite">
+        <!-- PASO 1: Imágenes requeridas -->
+        <div id="stepContent1" class="step-view active">
+          <div class="panel-header">
+            <span class="step-pill">Paso 1 de 3</span>
+            <h3 class="panel-title">Imágenes requeridas</h3>
+            <p class="panel-desc">Adjunta las 3 fotografías obligatorias del producto para validar el estado de tu pedido.</p>
+          </div>
+
+          <div class="images-upload-grid">
+            <!-- Imagen 1 -->
+            <div class="upload-card" data-slot="0">
+              <div class="upload-preview-area" id="preview0">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span class="upload-placeholder-text">1. Vista general del producto</span>
+              </div>
+              <div class="upload-actions">
+                <label class="btn-outline-sm">
+                  Subir foto
+                  <input type="file" accept="image/*" class="file-input" data-slot="0" hidden />
+                </label>
+                <button type="button" class="btn-ghost-sm demo-photo-btn" data-slot="0">Usar ejemplo</button>
+              </div>
+            </div>
+
+            <!-- Imagen 2 -->
+            <div class="upload-card" data-slot="1">
+              <div class="upload-preview-area" id="preview1">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span class="upload-placeholder-text">2. Detalle del daño o defecto</span>
+              </div>
+              <div class="upload-actions">
+                <label class="btn-outline-sm">
+                  Subir foto
+                  <input type="file" accept="image/*" class="file-input" data-slot="1" hidden />
+                </label>
+                <button type="button" class="btn-ghost-sm demo-photo-btn" data-slot="1">Usar ejemplo</button>
+              </div>
+            </div>
+
+            <!-- Imagen 3 -->
+            <div class="upload-card" data-slot="2">
+              <div class="upload-preview-area" id="preview2">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span class="upload-placeholder-text">3. Etiqueta y empaque original</span>
+              </div>
+              <div class="upload-actions">
+                <label class="btn-outline-sm">
+                  Subir foto
+                  <input type="file" accept="image/*" class="file-input" data-slot="2" hidden />
+                </label>
+                <button type="button" class="btn-ghost-sm demo-photo-btn" data-slot="2">Usar ejemplo</button>
+              </div>
+            </div>
+          </div>
+
+          <p id="uploadStatusText" class="status-note">0 de 3 imágenes cargadas.</p>
+        </div>
+
+        <!-- PASO 2: Motivo y Método -->
+        <div id="stepContent2" class="step-view" hidden>
+          <div class="panel-header">
+            <span class="step-pill">Paso 2 de 3</span>
+            <h3 class="panel-title">Motivo y método de reembolso</h3>
+            <p class="panel-desc">Selecciona el motivo de la devolución y dónde deseas recibir el importe.</p>
+          </div>
+
+          <div class="form-stack">
+            <div class="form-group">
+              <label for="refundReason" class="form-label">Motivo principal</label>
+              <select id="refundReason" class="form-control">
+                <option value="Producto dañado o defectuoso">Producto dañado o defectuoso</option>
+                <option value="Artículo distinto al solicitado">Artículo distinto al solicitado</option>
+                <option value="Piezas o accesorios incompletos">Piezas o accesorios incompletos</option>
+                <option value="Arrepentimiento de compra">Arrepentimiento de compra</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="refundMethod" class="form-label">Método de devolución del dinero</label>
+              <select id="refundMethod" class="form-control">
+                <option value="Mismo medio de pago original">Mismo medio de pago original (3 a 5 días hábiles)</option>
+                <option value="Saldo en Mercado en Línea">Saldo inmediato en Mercado en Línea</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="refundComments" class="form-label">Comentarios adicionales (opcional)</label>
+              <textarea id="refundComments" class="form-control" rows="3" placeholder="Describe brevemente lo ocurrido con tu pedido..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 3: Confirmación -->
+        <div id="stepContent3" class="step-view" hidden>
+          <div class="panel-header">
+            <span class="step-pill">Paso 3 de 3</span>
+            <h3 class="panel-title">Resumen y confirmación</h3>
+            <p class="panel-desc">Verifica los datos de tu solicitud antes de enviarla.</p>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>Portal:</span>
+              <strong>Clientes · Mercado en Línea</strong>
+            </div>
+            <div class="summary-row">
+              <span>Imágenes adjuntas:</span>
+              <strong id="summaryImagesCount">0 / 3</strong>
+            </div>
+            <div class="summary-row">
+              <span>Motivo seleccionado:</span>
+              <strong id="summaryReason">Producto dañado o defectuoso</strong>
+            </div>
+            <div class="summary-row">
+              <span>Método de reembolso:</span>
+              <strong id="summaryMethod">Mismo medio de pago original</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de botones: Anterior (Gris 30%) y Siguiente (Negro 10%) -->
+        <footer class="step-navigation-footer">
+          <button type="button" id="prevBtn" class="btn-prev" disabled>
+            ← Anterior
+          </button>
+          <button type="button" id="nextBtn" class="btn-next">
+            Siguiente →
+          </button>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <!-- Notificación flotante ligera (Negro 10%) -->
+  <div id="toastMessage" class="toast-message" role="status" aria-live="polite" hidden></div>
+
+  <script src="script2.js"></script>
+</body>
+</html>

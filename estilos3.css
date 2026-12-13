@@ -1,0 +1,814 @@
+/* ==========================================================================
+   SISTEMA ESTRICTO 60% BLANCO · 30% GRIS · 10% NEGRO (CLIENTES ESPECIALES)
+   Diseñado para máxima legibilidad, contraste limpio y accesibilidad visual
+   ========================================================================== */
+
+:root {
+  --bg-main: #ffffff;          /* 60% Blanco dominante */
+  --bg-surface: #f3f4f6;       /* 30% Gris claro de apoyo */
+  --bg-surface-alt: #e5e7eb;   /* 30% Gris medio */
+  --border-color: #9ca3af;     /* 30% Gris borde visible */
+  --text-secondary: #374151;   /* 30% Gris oscuro legible */
+  --accent-black: #111111;     /* 10% Negro énfasis y botones principales */
+  --accent-text: #ffffff;
+  --font-multiplier: 1;
+  --line-height-base: 1.55;
+  --border-width-base: 1.5px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+/* Variaciones de Paleta manteniendo 60-30-10 Blanco, Gris y Negro */
+body.palette-inverted {
+  --bg-main: #111111;          /* 60% Negro fondo para fotofobia */
+  --bg-surface: #262626;       /* 30% Gris carbón */
+  --bg-surface-alt: #374151;   /* 30% Gris medio */
+  --border-color: #d1d5db;     /* 30% Gris claro */
+  --text-secondary: #e5e7eb;   /* 30% Gris claro texto */
+  --accent-black: #ffffff;     /* 10% Blanco énfasis */
+  --accent-text: #111111;
+}
+
+body.palette-soft-gray {
+  --bg-main: #f9fafb;          /* 60% Blanco suave sin deslumbramiento */
+  --bg-surface: #e5e7eb;       /* 30% Gris medio */
+  --bg-surface-alt: #d1d5db;   /* 30% Gris */
+  --border-color: #6b7280;     /* 30% Gris borde */
+  --text-secondary: #1f2937;
+  --accent-black: #000000;     /* 10% Negro puro */
+  --accent-text: #ffffff;
+}
+
+/* Escalas tipográficas para baja visión */
+body.font-scale-normal { --font-multiplier: 1; }
+body.font-scale-large { --font-multiplier: 1.18; }
+body.font-scale-xlarge { --font-multiplier: 1.35; }
+
+body.wide-spacing { --line-height-base: 1.85; letter-spacing: 0.02em; }
+body.strong-borders { --border-width-base: 3px; }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: calc(16px * var(--font-multiplier));
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--accent-black);
+  line-height: var(--line-height-base);
+  min-height: 100vh;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent-black);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* ==========================================================================
+   BARRA SUPERIOR: OPCIÓN PREFERIDA E INTERFACES DE DISEÑO (GRIS 30%)
+   ========================================================================== */
+.design-switcher-bar {
+  background-color: var(--bg-surface);
+  border-bottom: var(--border-width-base) solid var(--border-color);
+  padding: 12px 0;
+}
+
+.switcher-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.preferred-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.preferred-badge {
+  background-color: var(--accent-black);
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.switcher-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.switcher-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.design-btn,
+.save-preferred-btn {
+  background-color: var(--bg-main);
+  color: var(--accent-black);
+  border: var(--border-width-base) solid var(--border-color);
+  padding: 7px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.design-btn.active {
+  background-color: var(--accent-black);
+  color: var(--accent-text);
+  border-color: var(--accent-black);
+}
+
+.save-preferred-btn {
+  background-color: var(--bg-surface-alt);
+  border-color: var(--accent-black);
+}
+
+/* ==========================================================================
+   ENCABEZADO: CLIENTES ESPECIALES + MERCADO EN LÍNEA + CONFIG + USUARIO
+   ========================================================================== */
+.main-header {
+  background-color: var(--bg-main);
+  border-bottom: 2px solid var(--bg-surface-alt);
+  padding: 18px 0;
+}
+
+.header-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.role-badge {
+  background-color: var(--accent-black);
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.site-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--accent-black);
+}
+
+.header-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.config-icon-btn,
+.user-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-surface);
+  color: var(--accent-black);
+  border: var(--border-width-base) solid var(--accent-black);
+  padding: 9px 15px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.config-icon-btn[aria-expanded="true"] {
+  background-color: var(--accent-black);
+  color: var(--accent-text);
+}
+
+.user-menu-wrapper {
+  position: relative;
+}
+
+.user-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-color: var(--accent-black);
+  color: var(--accent-text);
+  border-radius: 50%;
+}
+
+.user-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 250px;
+  background-color: var(--bg-main);
+  border: 2px solid var(--accent-black);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+  list-style: none;
+  padding: 8px;
+  z-index: 60;
+}
+
+.dropdown-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-black);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background-color: var(--bg-surface);
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 6px 0;
+}
+
+.item-logout {
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   PANEL DE CONFIGURACIÓN DE USUARIO / PÁGINA (ACCESIBILIDAD VISUAL)
+   ========================================================================== */
+.user-config-drawer {
+  background-color: var(--bg-surface);
+  border-bottom: 2px solid var(--accent-black);
+  padding: 22px 0;
+}
+
+.config-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.config-drawer-header h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.close-config-btn {
+  background-color: var(--accent-black);
+  color: var(--accent-text);
+  border: none;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.config-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.config-card {
+  background-color: var(--bg-main);
+  border: var(--border-width-base) solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.config-card h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.config-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.config-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.font-size-btn,
+.toggle-opt-btn,
+.speech-rate-btn {
+  background-color: var(--bg-surface);
+  color: var(--accent-black);
+  border: var(--border-width-base) solid var(--border-color);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.font-size-btn.active,
+.speech-rate-btn.active,
+.toggle-opt-btn[aria-pressed="true"] {
+  background-color: var(--accent-black);
+  color: var(--accent-text);
+  border-color: var(--accent-black);
+}
+
+/* ==========================================================================
+   CUERPO PRINCIPAL (60% BLANCO)
+   ========================================================================== */
+.main-workspace {
+  padding-top: 26px;
+  padding-bottom: 50px;
+}
+
+.page-top-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1.5px solid var(--bg-surface-alt);
+}
+
+.section-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.section-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+}
+
+.section-subtitle {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+}
+
+/* Stepper */
+.stepper-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 10px;
+  background-color: var(--bg-surface);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: var(--border-width-base) solid var(--border-color);
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.6;
+}
+
+.step-item.active,
+.step-item.completed {
+  opacity: 1;
+}
+
+.step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  background-color: var(--bg-main);
+  border: 2px solid var(--border-color);
+}
+
+.step-item.active .step-circle {
+  background-color: var(--accent-black);
+  color: var(--accent-text);
+  border-color: var(--accent-black);
+}
+
+.step-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.step-connector {
+  width: 22px;
+  height: 2px;
+  background-color: var(--border-color);
+}
+
+/* ==========================================================================
+   CONSIDERACIONES (DEBAJO DE INTERFACES DE DISEÑO Y ENCIMA DE ICONOS)
+   ========================================================================== */
+.considerations-section {
+  margin-bottom: 24px;
+}
+
+.considerations-trigger-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-considerations-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--accent-black);
+  color: var(--accent-text);
+  border: 2px solid var(--accent-black);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.considerations-hint {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.considerations-rules-box {
+  margin-top: 14px;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--accent-black);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+}
+
+.rules-grid-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.rules-grid-list li {
+  background-color: var(--bg-main);
+  border-left: 5px solid var(--accent-black);
+  border-top: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.rules-grid-list li strong {
+  display: block;
+  color: var(--accent-black);
+  margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   ICONOS DE OPCIÓN: SOLICITUD, CAMBIO, PALETA DE COLORES, AUDIO DE LECTURA
+   ========================================================================== */
+.action-icons-section {
+  margin-bottom: 26px;
+}
+
+.block-heading {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.action-icons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.option-icon-card {
+  background-color: var(--bg-surface);
+  color: var(--accent-black);
+  border: var(--border-width-base) solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.option-icon-card:hover {
+  border-color: var(--accent-black);
+  transform: translateY(-2px);
+}
+
+.option-icon-card.active-action,
+.option-icon-card[aria-pressed="true"] {
+  background-color: var(--bg-main);
+  border: 2.5px solid var(--accent-black);
+}
+
+.icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--accent-black);
+  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option-card-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.option-card-desc {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   ESPACIO DE TRABAJO Y LOS 3 DISEÑOS
+   ========================================================================== */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.support-panel {
+  background-color: var(--bg-surface);
+  border: var(--border-width-base) solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.step-panel {
+  background-color: var(--bg-main);
+  border: var(--border-width-base) solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+/* Diseño 2: Bloques Grandes apilados */
+body.layout-diseno-2 .workspace-grid {
+  grid-template-columns: 1fr;
+}
+
+body.layout-diseno-2 .support-panel {
+  order: 2;
+}
+
+body.layout-diseno-2 .summary-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+/* Diseño 3: Enfoque Guiado (Área principal primero con borde destacado) */
+body.layout-diseno-3 .workspace-grid {
+  grid-template-columns: 1fr 310px;
+}
+
+body.layout-diseno-3 .step-panel {
+  order: 1;
+  border: 2.5px solid var(--accent-black);
+}
+
+body.layout-diseno-3 .support-panel {
+  order: 2;
+}
+
+.panel-tag,
+.step-pill {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  background-color: var(--bg-surface-alt);
+  color: var(--accent-black);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+}
+
+.panel-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.panel-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin: 4px 0 16px;
+}
+
+.summary-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.summary-list li {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.86rem;
+}
+
+.summary-list li span {
+  display: block;
+  color: var(--text-secondary);
+}
+
+/* Opciones de radio grandes */
+.reason-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.radio-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--bg-surface);
+  border: var(--border-width-base) solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.radio-tile.selected {
+  background-color: var(--bg-main);
+  border: 2.5px solid var(--accent-black);
+}
+
+.radio-tile input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent-black);
+}
+
+/* Formularios y revisión */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-label {
+  display: block;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px;
+  font-size: 0.95rem;
+  background-color: var(--bg-main);
+  color: var(--accent-black);
+  border: var(--border-width-base) solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.final-review-box {
+  background-color: var(--bg-surface);
+  border: var(--border-width-base) solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-row {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.review-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* ==========================================================================
+   BOTONES INFERIORES: ANTERIOR (GRIS 30%) Y SIGUIENTE (NEGRO 10%)
+   ========================================================================== */
+.bottom-nav-footer {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--bg-surface-alt);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-prev {
+  background-color: var(--bg-surface);
+  color: var(--accent-black);
+  border: 2px solid var(--border-color);
+  padding: 12px 24px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.btn-prev:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-next {
+  background-color: var(--accent-black);
+  color: var(--accent-text);
+  border: 2px solid var(--accent-black);
+  padding: 12px 28px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.toast-message {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background-color: var(--accent-black);
+  color: var(--accent-text);
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+}
+
+@media (max-width: 900px) {
+  .action-icons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .workspace-grid,
+  body.layout-diseno-3 .workspace-grid,
+  .reason-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}

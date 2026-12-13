@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clientes Especiales - Mercado en Línea | Accesibilidad</title>
+  <link rel="stylesheet" href="3.css" />
+</head>
+<body class="layout-diseno-1 font-scale-normal">
+  <!-- Barra superior: Opción Preferida e Interfaces de Diseño (Gris 30%) -->
+  <div class="design-switcher-bar" role="region" aria-label="Selector de interfaz preferida">
+    <div class="container switcher-inner">
+      <div class="preferred-header">
+        <span class="preferred-badge" id="preferredBadge">★ Opción Preferida: Diseño 1</span>
+        <span class="switcher-label">Interfaces de diseño accesible (60% Blanco · 30% Gris · 10% Negro):</span>
+      </div>
+      <div class="switcher-buttons">
+        <button type="button" class="design-btn active" data-design="1" aria-pressed="true">Diseño 1: Lectura Amplia</button>
+        <button type="button" class="design-btn" data-design="2" aria-pressed="false">Diseño 2: Bloques Grandes</button>
+        <button type="button" class="design-btn" data-design="3" aria-pressed="false">Diseño 3: Enfoque Guiado</button>
+        <button type="button" id="savePreferredBtn" class="save-preferred-btn" title="Guardar interfaz actual como preferida">
+          Guardar Preferida
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Encabezado principal: Clientes Especiales, Mercado en Línea, Config. de Usuario y Usuario -->
+  <header class="main-header">
+    <div class="container header-content">
+      <div class="brand-group">
+        <span class="role-badge">Clientes Especiales</span>
+        <h1 class="site-title">Mercado en Línea</h1>
+      </div>
+
+      <!-- Controles superiores: Configuración de Usuario (Accesibilidad) + Opción de Usuario -->
+      <div class="header-right-controls">
+        <!-- Botón Configuración de Usuario / Página -->
+        <button
+          type="button"
+          id="openConfigBtn"
+          class="config-icon-btn"
+          aria-expanded="false"
+          aria-controls="userConfigPanel"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Config. de Usuario</span>
+        </button>
+
+        <!-- Menú de Usuario -->
+        <div class="user-menu-wrapper">
+          <button
+            type="button"
+            id="userMenuBtn"
+            class="user-icon-btn"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="userDropdown"
+          >
+            <span class="user-avatar" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span class="user-name-label">Usuario</span>
+            <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <ul id="userDropdown" class="user-dropdown" role="menu" hidden>
+            <li role="none"><button type="button" class="dropdown-item" role="menuitem" data-option="Perfil Accesible">Perfil Accesible</button></li>
+            <li role="none"><button type="button" class="dropdown-item" role="menuitem" data-option="Mis Solicitudes y Cambios">Mis Solicitudes y Cambios</button></li>
+            <li role="none"><button type="button" class="dropdown-item" role="menuitem" data-option="Asistencia Telefónica Prioritaria">Asistencia Telefónica Prioritaria</button></li>
+            <li role="none"><button type="button" class="dropdown-item" role="menuitem" id="dropdownOpenConfig">Configuración de Página</button></li>
+            <li class="dropdown-divider" role="separator"></li>
+            <li role="none"><button type="button" class="dropdown-item item-logout" role="menuitem" data-option="Cerrar Sesión">Cerrar Sesión</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Panel desplegable de Configuración de Usuario / Accesibilidad Visual -->
+  <section id="userConfigPanel" class="user-config-drawer" aria-labelledby="configDrawerTitle" hidden>
+    <div class="container config-drawer-inner">
+      <div class="config-drawer-header">
+        <div>
+          <span class="panel-tag">Accesibilidad Visual</span>
+          <h2 id="configDrawerTitle">Configuración de Usuario y Página</h2>
+        </div>
+        <button type="button" id="closeConfigBtn" class="close-config-btn" aria-label="Cerrar configuración">Cerrar ✕</button>
+      </div>
+
+      <div class="config-controls-grid">
+        <!-- Tamaño de letra -->
+        <div class="config-card">
+          <h3>1. Tamaño de texto</h3>
+          <p>Ajusta la escala tipográfica para facilitar la lectura.</p>
+          <div class="config-btn-group" role="group" aria-label="Tamaño de letra">
+            <button type="button" class="font-size-btn active" data-scale="normal">Normal (100%)</button>
+            <button type="button" class="font-size-btn" data-scale="large">Grande (120%)</button>
+            <button type="button" class="font-size-btn" data-scale="xlarge">Extra Grande (140%)</button>
+          </div>
+        </div>
+
+        <!-- Espaciado y lectura -->
+        <div class="config-card">
+          <h3>2. Espaciado y enfoque</h3>
+          <p>Aumenta la separación entre líneas y resalta los bordes.</p>
+          <div class="config-btn-group">
+            <button type="button" id="toggleSpacingBtn" class="toggle-opt-btn" aria-pressed="false">
+              Espaciado Amplio: Desactivado
+            </button>
+            <button type="button" id="toggleStrongBordersBtn" class="toggle-opt-btn" aria-pressed="false">
+              Bordes Reforzados: Desactivado
+            </button>
+          </div>
+        </div>
+
+        <!-- Velocidad de voz -->
+        <div class="config-card">
+          <h3>3. Velocidad del lector de voz</h3>
+          <p>Controla la rapidez con la que se lee la página en voz alta.</p>
+          <div class="config-btn-group" role="group" aria-label="Velocidad de audio">
+            <button type="button" class="speech-rate-btn" data-rate="0.8">Lenta</button>
+            <button type="button" class="speech-rate-btn active" data-rate="1">Normal</button>
+            <button type="button" class="speech-rate-btn" data-rate="1.25">Rápida</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido principal (60% Blanco) -->
+  <main id="readablePageContent" class="container main-workspace">
+    <!-- Cabecera de sección y Stepper -->
+    <section class="page-top-section">
+      <div>
+        <p class="section-eyebrow">Atención Preferente · Accesibilidad</p>
+        <h2 class="section-title">Gestión para Clientes Especiales</h2>
+        <p class="section-subtitle">Selecciona tu trámite, ajusta la visualización o activa el audio de lectura de página.</p>
+      </div>
+
+      <!-- Indicador de pasos 1 - 2 - 3 -->
+      <nav class="stepper" aria-label="Progreso del trámite">
+        <ol class="stepper-list">
+          <li class="step-item active" data-step="1" aria-current="step">
+            <span class="step-circle">1</span>
+            <span class="step-name">Opciones y Motivo</span>
+          </li>
+          <li class="step-connector" aria-hidden="true"></li>
+          <li class="step-item" data-step="2">
+            <span class="step-circle">2</span>
+            <span class="step-name">Detalle del Pedido</span>
+          </li>
+          <li class="step-connector" aria-hidden="true"></li>
+          <li class="step-item" data-step="3">
+            <span class="step-circle">3</span>
+            <span class="step-name">Confirmación</span>
+          </li>
+        </ol>
+      </nav>
+    </section>
+
+    <!-- CONSIDERACIONES (Debajo de las interfaces de diseño y encima de los iconos de opción) -->
+    <section class="considerations-section" aria-label="Consideraciones para clientes especiales">
+      <div class="considerations-trigger-row">
+        <button
+          type="button"
+          id="toggleConsiderationsBtn"
+          class="btn-considerations-accent"
+          aria-expanded="true"
+          aria-controls="considerationsRulesBox"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>Consideraciones</span>
+          <svg class="chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <span class="considerations-hint">Reglas y facilidades de atención prioritaria para tu comodidad visual.</span>
+      </div>
+
+      <div id="considerationsRulesBox" class="considerations-rules-box">
+        <ul class="rules-grid-list">
+          <li>
+            <strong>1. Atención sin límite estricto de fotos:</strong> Si tienes dificultad visual para capturar fotografías, puedes solicitar validación asistida por llamada o recolección directa.
+          </li>
+          <li>
+            <strong>2. Plazo extendido de 45 días:</strong> Dispones de 45 días naturales para iniciar cualquier solicitud de reembolso o cambio de artículo.
+          </li>
+          <li>
+            <strong>3. Lectura por voz disponible:</strong> Usa el icono <em>Audio de lectura</em> en cualquier momento para escuchar en voz alta las instrucciones de la pantalla.
+          </li>
+          <li>
+            <strong>4. Recolección a domicilio gratuita:</strong> Un repartidor acreditado recogerá el paquete en tu domicilio sin costo adicional.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BARRA DE ICONOS DE OPCIÓN: Solicitud, Cambio, Paleta de colores, Audio de lectura de página -->
+    <section class="action-icons-section" aria-label="Opciones principales y herramientas visuales">
+      <h3 class="block-heading">Opciones disponibles</h3>
+      <div class="action-icons-grid">
+        <!-- Icono 1: Solicitud -->
+        <button type="button" class="option-icon-card active-action" data-action="Solicitud de Reembolso" aria-pressed="true">
+          <span class="icon-circle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </span>
+          <span class="option-card-title">Solicitud</span>
+          <span class="option-card-desc">Iniciar reembolso o devolución</span>
+        </button>
+
+        <!-- Icono 2: Cambio -->
+        <button type="button" class="option-icon-card" data-action="Cambio de Producto" aria-pressed="false">
+          <span class="icon-circle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+          </span>
+          <span class="option-card-title">Cambio</span>
+          <span class="option-card-desc">Cambiar talla, color o artículo</span>
+        </button>
+
+        <!-- Icono 3: Paleta de colores -->
+        <button type="button" id="paletteCycleBtn" class="option-icon-card" aria-label="Cambiar paleta de colores 60-30-10">
+          <span class="icon-circle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+            </svg>
+          </span>
+          <span class="option-card-title">Paleta de colores</span>
+          <span class="option-card-desc" id="paletteModeLabel">Modo: 60% Blanco · 30% Gris · 10% Negro</span>
+        </button>
+
+        <!-- Icono 4: Audio de lectura de página -->
+        <button type="button" id="audioReadBtn" class="option-icon-card" aria-pressed="false">
+          <span class="icon-circle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </span>
+          <span class="option-card-title">Audio de lectura</span>
+          <span class="option-card-desc" id="audioStatusLabel">Escuchar contenido de página</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Espacio de trabajo por pasos (60% Blanco + Panel de apoyo 30% Gris) -->
+    <div class="workspace-grid">
+      <aside class="support-panel" aria-labelledby="supportPanelTitle">
+        <span class="panel-tag">Resumen activo</span>
+        <h3 id="supportPanelTitle" class="panel-title">Tu configuración</h3>
+        <ul class="summary-list">
+          <li>
+            <span>Trámite elegido:</span>
+            <strong id="sidebarAction">Solicitud de Reembolso</strong>
+          </li>
+          <li>
+            <span>Interfaz preferida:</span>
+            <strong id="sidebarDesign">Diseño 1: Lectura Amplia</strong>
+          </li>
+          <li>
+            <span>Paleta 60·30·10:</span>
+            <strong id="sidebarPalette">Blanco / Gris / Negro</strong>
+          </li>
+          <li>
+            <span>Paso actual:</span>
+            <strong id="sidebarStep">Paso 1 de 3</strong>
+          </li>
+        </ul>
+      </aside>
+
+      <section class="step-panel" aria-live="polite">
+        <!-- PASO 1 -->
+        <div id="stepView1" class="step-view active">
+          <span class="step-pill">Paso 1 de 3</span>
+          <h3 class="panel-title" id="step1Heading">Solicitud de Reembolso — Motivo</h3>
+          <p class="panel-desc">Elige el motivo principal con botones grandes de fácil selección.</p>
+
+          <div class="reason-cards-grid" role="radiogroup" aria-labelledby="step1Heading">
+            <label class="radio-tile selected">
+              <input type="radio" name="reasonOption" value="Producto dañado o defectuoso" checked />
+              <span>Producto dañado o defectuoso</span>
+            </label>
+            <label class="radio-tile">
+              <input type="radio" name="reasonOption" value="Artículo distinto al solicitado" />
+              <span>Artículo distinto al solicitado</span>
+            </label>
+            <label class="radio-tile">
+              <input type="radio" name="reasonOption" value="Necesito cambio de talla o modelo" />
+              <span>Necesito cambio de talla o modelo</span>
+            </label>
+            <label class="radio-tile">
+              <input type="radio" name="reasonOption" value="Asistencia personalizada en domicilio" />
+              <span>Asistencia personalizada en domicilio</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- PASO 2 -->
+        <div id="stepView2" class="step-view" hidden>
+          <span class="step-pill">Paso 2 de 3</span>
+          <h3 class="panel-title">Modalidad de entrega y contacto</h3>
+          <p class="panel-desc">Indica cómo prefieres que gestionemos la recolección o el envío.</p>
+
+          <div class="form-stack">
+            <div class="form-group">
+              <label for="deliveryPreference" class="form-label">Modalidad preferida</label>
+              <select id="deliveryPreference" class="form-control">
+                <option value="Recolección gratuita en mi domicilio">Recolección gratuita en mi domicilio</option>
+                <option value="Entrega en sucursal cercana con atención preferente">Entrega en sucursal cercana con atención preferente</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="accessibilityNote" class="form-label">Indicaciones especiales para el repartidor (opcional)</label>
+              <textarea id="accessibilityNote" class="form-control" rows="3" placeholder="Ejemplo: Tocar el timbre dos veces o llamar por teléfono al llegar..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 3 -->
+        <div id="stepView3" class="step-view" hidden>
+          <span class="step-pill">Paso 3 de 3</span>
+          <h3 class="panel-title">Confirmación de trámite</h3>
+          <p class="panel-desc">Revisa tu solicitud antes de finalizar. Puedes usar el audio de lectura para verificar.</p>
+
+          <div class="final-review-box">
+            <div class="review-row">
+              <span>Portal:</span>
+              <strong>Clientes Especiales · Mercado en Línea</strong>
+            </div>
+            <div class="review-row">
+              <span>Tipo de trámite:</span>
+              <strong id="confirmAction">Solicitud de Reembolso</strong>
+            </div>
+            <div class="review-row">
+              <span>Motivo:</span>
+              <strong id="confirmReason">Producto dañado o defectuoso</strong>
+            </div>
+            <div class="review-row">
+              <span>Modalidad:</span>
+              <strong id="confirmDelivery">Recolección gratuita en mi domicilio</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTONES INFERIORES: Anterior (Gris 30%) y Siguiente (Negro 10%) -->
+        <footer class="bottom-nav-footer">
+          <button type="button" id="prevBtn" class="btn-prev" disabled>
+            ← Anterior
+          </button>
+          <button type="button" id="nextBtn" class="btn-next">
+            Siguiente →
+          </button>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <!-- Notificación accesible -->
+  <div id="toastMessage" class="toast-message" role="status" aria-live="polite" hidden></div>
+
+  <script src="3.js"></script>
+</body>
+</html>
